@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeFlow: Multiverse</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <button class="theme-toggle brutal-box brutal-shadow" id="theme-toggle" title="Toggle Theme">
+        <span class="icon">🕸️</span>
+    </button>
+
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar brutal-box">
+            <div class="logo-area">
+                <h1 class="glitch-text" data-text="GradeFlow">GradeFlow</h1>
+                <p class="subtitle-small">academic multiverse</p>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><span class="icon">⊞</span> DASHBOARD</a>
+                <a href="#subjects-container" class="nav-item"><span class="icon">📅</span> SUBJECTS</a>
+                <a href="#dashboard-toggle" class="nav-item"><span class="icon">📈</span> INSIGHTS</a>
+            </nav>
+
+            <button class="btn primary-btn add-subject-btn brutal-shadow" id="open-add-subject">
+                + Add Subject
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <nav class="top-nav">
+                    <a href="#" class="active">Overview</a>
+                    <a href="#subjects-container">Subjects</a>
+                </nav>
+                <div class="user-profile brutal-box brutal-shadow">
+                    👤
+                </div>
+            </header>
+
+            <div class="dashboard-dropdown-container">
+                <div class="dashboard-header brutal-box brutal-shadow" id="dashboard-toggle">
+                    <h2>📊 MULTIVERSE DASHBOARD</h2>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="dashboard-panel brutal-box brutal-shadow-accent perspective-box" id="dashboard-panel">
+                    <div class="dash-grid">
+                        <div class="dash-stat-card brutal-box">
+                            <span class="dash-label">MULTIVERSE AVG</span>
+                            <strong class="dash-value" id="dash-avg">--%</strong>
+                        </div>
+                        <div class="dash-stat-card brutal-box">
+                            <span class="dash-label">ANOMALIES DETECTED</span>
+                            <strong class="dash-value" id="dash-anomalies" style="color: var(--danger);">0</strong>
+                        </div>
+                        <div class="dash-gpa-card brutal-box brutal-shadow-cyan">
+                            <span class="dash-label" style="color: white;">PREDICTED GPA</span>
+                            <strong class="dash-value" id="dash-gpa">--</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="dash-velocity brutal-box">
+                        <h3>📈 Grade Velocity</h3>
+                        <div class="velocity-chart" id="velocity-chart">
+                            <!-- CSS Bars -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="subjects-container" class="subjects-wrapper">
+                <!-- Dynamically populated subjects -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Subject Modal -->
+    <div id="subject-modal" class="modal">
+        <div class="modal-content brutal-box brutal-shadow perspective-box">
+            <button class="close-btn brutal-box close-modal-btn">&times;</button>
+            <h2 class="glitch-text" data-text="NEW SUBJECT">NEW SUBJECT</h2>
+            <p class="subtitle-small">INITIATING CURRICULUM ENTRY...</p>
+            <form id="add-subject-form">
+                <div class="input-group">
+                    <label>SUBJECT NAME</label>
+                    <input type="text" id="subject-name" class="brutal-input" placeholder="e.g., Quantum Mechanics" required>
+                </div>
+                <div class="input-group">
+                    <label>TARGET GRADE (%)</label>
+                    <input type="number" id="target-grade" class="brutal-input" min="0" max="100" step="0.1" placeholder="e.g., 95" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn secondary-btn close-modal-btn brutal-shadow">CANCEL</button>
+                    <button type="submit" class="btn primary-btn brutal-shadow">⚡ DEPLOY</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Assessment Modal -->
+    <div id="assessment-modal" class="modal">
+        <div class="modal-content brutal-box brutal-shadow perspective-box">
+            <button class="close-btn brutal-box close-modal-btn">&times;</button>
+            <h2 class="glitch-text" data-text="ADD ASSESSMENT">ADD ASSESSMENT</h2>
+            <form id="add-assessment-form">
+                <input type="hidden" id="modal-subject-id">
+                <div class="input-group">
+                    <label>ASSESSMENT NAME</label>
+                    <input type="text" id="assessment-name" class="brutal-input" placeholder="e.g. Midterm 1" required>
+                </div>
+                <div class="input-group">
+                    <label>WEIGHT (%)</label>
+                    <input type="number" id="assessment-weight" class="brutal-input" min="0.1" max="100" step="0.1" placeholder="e.g., 30" required>
+                </div>
+                <div class="input-group">
+                    <label>SCORE (%) [Leave blank if upcoming]</label>
+                    <input type="number" id="assessment-score" class="brutal-input" min="0" max="100" step="0.1" placeholder="e.g., 85">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn secondary-btn close-modal-btn brutal-shadow">CANCEL</button>
+                    <button type="submit" class="btn primary-btn brutal-shadow">⚡ DEPLOY</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
